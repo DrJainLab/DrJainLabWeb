@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jain Lab | Perinatal Inflammation &amp; Neonatal Lung Injury | UAB</title>
+<meta name="description" content="The Jain Lab at the University of Alabama at Birmingham studies how intrauterine inflammation (chorioamnionitis) shapes lung, brain and long-term health in preterm infants.">
+<meta property="og:title" content="Jain Lab | Perinatal Inflammation &amp; Neonatal Lung Injury">
+<meta property="og:description" content="How chorioamnionitis and innate immune signaling shape outcomes in preterm infants.">
+<meta property="og:image" content="assets/headshot.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1a2233; --muted:#5a6475; --line:#e3e6ec; --bg:#ffffff; --soft:#f7f7f9;
+  --accent:#2a3f6b; --accent-soft:#eaeef6; --rose:#a8445c;
+  --serif:"Source Serif 4", Georgia, "Times New Roman", serif;
+  --sans:Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--bg);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid transparent}
+a:hover{border-bottom-color:currentColor}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+header.nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{font-family:var(--serif);font-weight:600;font-size:20px;color:var(--ink);border:0}
+.brand span{color:var(--accent)}
+nav ul{list-style:none;display:flex;gap:22px;margin:0;padding:0}
+nav a{color:var(--muted);font-size:14.5px;font-weight:500;border:0}
+nav a:hover{color:var(--ink)}
+.menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:6px;padding:6px 10px;font:inherit;font-size:14px;color:var(--ink)}
+section{padding:72px 0;border-bottom:1px solid var(--line)}
+section:nth-of-type(even){background:var(--soft)}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.2;margin:0}
+h2{font-size:32px;margin-bottom:8px}
+.kicker{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--rose);font-weight:600;margin-bottom:10px}
+.lede{color:var(--muted);max-width:720px;margin:0 0 36px}
+/* hero */
+.hero{padding:88px 0 72px;background:linear-gradient(180deg,#fff 0%,var(--soft) 100%)}
+.hero h1{font-size:46px;max-width:760px;letter-spacing:-.01em}
+.hero p{font-size:19px;color:var(--muted);max-width:680px;margin:20px 0 28px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 20px;border-radius:6px;font-weight:500;font-size:15px;border:1px solid var(--accent)}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.primary:hover{background:#1f2f52;border-color:#1f2f52}
+.btn.ghost{color:var(--accent);background:#fff}
+.affil{margin-top:34px;font-size:14px;color:var(--muted)}
+/* research */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:26px}
+.card .n{font-family:var(--serif);color:var(--rose);font-size:15px;font-weight:600}
+.card h3{font-size:21px;margin:6px 0 10px}
+.card p{margin:0;color:var(--muted);font-size:15.5px}
+.approach{margin-top:30px;display:flex;flex-wrap:wrap;gap:10px}
+.tag{background:var(--accent-soft);color:var(--accent);font-size:13.5px;font-weight:500;padding:6px 12px;border-radius:999px}
+.intro{margin-top:22px;display:grid;grid-template-columns:1fr 1.15fr;gap:44px;align-items:center;margin-bottom:44px}
+.intro p{margin:0 0 14px}
+figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px}
+figure img{width:100%;height:auto;display:block}
+figcaption{font-size:13.5px;color:var(--muted);margin-top:10px;line-height:1.5}
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;margin-top:56px}
+.feature.rev{grid-template-columns:1.35fr 1fr}
+.feature.tall{grid-template-columns:1.2fr 1fr}
+.feature.tall figure img{max-height:520px;width:auto;margin:0 auto}
+.feature h3{font-size:24px;margin:6px 0 12px}
+.feature p{margin:0 0 12px}
+.feature ul{margin:0;padding-left:20px;color:var(--muted);font-size:15.5px}
+.positions{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:8px}
+.pos{background:#fff;border:1px solid var(--line);border-top:3px solid var(--rose);border-radius:10px;padding:26px}
+.pos h3{font-size:21px;margin-bottom:8px}
+.pos p{margin:0 0 10px;font-size:15.5px;color:var(--muted)}
+.pos ul{margin:0 0 14px;padding-left:20px;font-size:15.5px}
+.pos .status{display:inline-block;font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--rose);margin-bottom:8px}
+/* people */
+.pi{margin-top:28px;display:grid;grid-template-columns:220px 1fr;gap:40px;align-items:start}
+.pi img{width:220px;height:220px;object-fit:cover;border-radius:10px;display:block}
+.pi h3{font-size:26px}
+.pi .role{color:var(--muted);margin:4px 0 16px;font-size:15.5px}
+.pi p{margin:0 0 14px}
+.links{display:flex;flex-wrap:wrap;gap:16px;font-size:15px;margin-top:6px}
+.cv{margin-top:20px;display:grid;grid-template-columns:repeat(2,1fr);gap:8px 30px;font-size:15px}
+.cv div{color:var(--muted)} .cv b{color:var(--ink);font-weight:600;display:block;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+.team{margin-top:18px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.member{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px;text-align:center;color:var(--muted);font-size:15px}
+.member .ph{width:96px;height:96px;border-radius:50%;background:var(--accent-soft);color:var(--accent);margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:28px;font-weight:600;object-fit:cover}
+.member strong{margin-bottom:2px}
+.alumni{margin-top:22px;font-size:15px;color:var(--muted)}
+.alumni b{color:var(--ink)}
+h3.sub{font-size:20px;margin:44px 0 0}
+.member strong{display:block;color:var(--ink)}
+.join{margin-top:28px;background:var(--accent-soft);border-radius:10px;padding:22px 26px}
+.join h3{font-size:20px;margin-bottom:6px}
+.join p{margin:0;font-size:15.5px}
+/* pubs */
+ol.pubs{list-style:none;margin:0;padding:0}
+ol.pubs li{padding:16px 0;border-bottom:1px solid var(--line)}
+ol.pubs li:last-child{border-bottom:0}
+ol.pubs li.cvp{font-size:15px;color:var(--muted);padding:12px 0}
+ol.pubs li.cvp strong{color:var(--ink)}
+.pt{display:block;font-family:var(--serif);font-size:18px;font-weight:600;line-height:1.35}
+.pa{display:block;font-size:14.5px;color:var(--muted);margin-top:4px}
+.pa strong{color:var(--ink)}
+.pj{display:block;font-size:14.5px;color:var(--muted);margin-top:2px}
+.yr{font-family:var(--sans);font-size:14px;letter-spacing:.1em;color:var(--accent);margin:28px 0 0;padding-bottom:6px;border-bottom:2px solid var(--accent-soft)}
+details{margin-top:30px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 24px}
+summary{cursor:pointer;font-weight:600;padding:14px 0;font-size:16px}
+.pubnote{font-size:14.5px;color:var(--muted);margin-top:18px}
+/* news */
+.news{list-style:none;margin:0;padding:0}
+.news li{display:grid;grid-template-columns:120px 1fr;gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}
+.news time{font-size:14px;color:var(--accent);font-weight:600}
+.news p{margin:0}
+/* funding/contact */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.fund{list-style:none;padding:0;margin:0}
+.fund li{padding:14px 0;border-bottom:1px solid var(--line)}
+.fund b{display:block}
+.fund span{color:var(--muted);font-size:15px}
+address{font-style:normal;line-height:1.8}
+footer{padding:34px 0;font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media (max-width:760px){
+  body{font-size:16px}
+  nav ul{display:none;position:absolute;top:60px;left:0;right:0;background:#fff;flex-direction:column;gap:0;border-bottom:1px solid var(--line);padding:8px 24px}
+  nav ul.open{display:flex}
+  nav li a{display:block;padding:10px 0}
+  .menu-btn{display:block}
+  .hero h1{font-size:34px}
+  .grid,.two,.cv,.intro,.feature,.feature.rev,.feature.tall,.positions{grid-template-columns:1fr}
+  .feature figure{order:-1}
+  .team{grid-template-columns:1fr 1fr}
+  .pi{grid-template-columns:1fr}
+  .pi img{width:160px;height:160px}
+  .news li{grid-template-columns:1fr;gap:4px}
+  section{padding:56px 0}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Jain <span>Lab</span></a>
+    <nav>
+      <button class="menu-btn" aria-label="Menu" onclick="document.getElementById('navlist').classList.toggle('open')">Menu</button>
+      <ul id="navlist" onclick="this.classList.remove('open')">
+        <li><a href="#research">Research</a></li>
+        <li><a href="#people">People</a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#news">News</a></li>
+        <li><a href="#join">Join us</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap">
+    <div class="kicker">Neonatology · Physician-Scientist Lab · UAB</div>
+    <h1>How the environment before birth shapes lifelong health.</h1>
+    <p>We study how chorioamnionitis and other forms of intrauterine inflammation affect the long-term health of preterm infants, with a focus on the <strong>lung</strong>, the <strong>brain</strong> and the <strong>developing immune system</strong>.</p>
+    <div class="btns">
+      <a class="btn primary" href="#research">Our research</a>
+      <a class="btn ghost" href="#join">Join us</a>
+    </div>
+    <div class="affil">Division of Neonatology, Department of Pediatrics · Heersink School of Medicine, University of Alabama at Birmingham · Children's of Alabama</div>
+  </div>
+</section>
+
+<section id="research">
+  <div class="wrap">
+    <div class="kicker">Research</div>
+    <h2>Chorioamnionitis, the in utero environment and long-term outcomes</h2>
+    <div class="intro">
+      <div>
+        <p>Acute histologic chorioamnionitis is inflammation of the fetal membranes. It is one of the most common findings in extremely preterm births. It is a major cause of preterm birth, and it may also injure the fetus directly, independent of prematurity.</p>
+        <p>Our lab asks how inflammation before birth leaves lasting effects on the developing lung, brain and immune system. We also look for immune pathways that could be targeted to protect infants after birth.</p>
+        <p class="lede" style="margin:0">We combine large multicenter human cohorts with mouse models of intrauterine inflammation and multi-omics.</p>
+      </div>
+      <figure>
+        <img src="assets/fig-chorio-outcomes.webp" alt="Diagram: acute histological chorioamnionitis leads to preterm birth and, directly and through prematurity, to death, bronchopulmonary dysplasia and cerebral palsy" width="1400" height="739" loading="lazy">
+        <figcaption>Chorioamnionitis can harm the infant through preterm birth and also directly, raising the risk of death, bronchopulmonary dysplasia (BPD) and cerebral palsy.</figcaption>
+      </figure>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="n">Lung</div>
+        <h3>Bronchopulmonary dysplasia and pulmonary hypertension</h3>
+        <p>How in utero inflammation disrupts alveolar and pulmonary vascular development, leading to BPD and BPD-associated pulmonary hypertension. We study this in NICHD Neonatal Research Network cohorts and in mouse models.</p>
+      </div>
+      <div class="card">
+        <div class="n">Brain</div>
+        <h3>Brain injury and neurodevelopment</h3>
+        <p>How histologic chorioamnionitis and funisitis relate to MRI brain abnormalities, cerebral palsy and neurodevelopmental outcomes in very preterm infants. This work uses the CINEPS and NICHD NRN cohorts.</p>
+      </div>
+      <div class="card">
+        <div class="n">Immunity</div>
+        <h3>Programming of the neonatal immune system</h3>
+        <p>How fetal exposure to inflammation reshapes innate and adaptive immunity, including IL-17/Th17, IL-1/IRAK1 and neutrophil responses, and what that means for disease later in life.</p>
+      </div>
+      <div class="card">
+        <div class="n">In utero environment</div>
+        <h3>Developmental origins of preterm birth and disease</h3>
+        <p>The genetic, epigenetic, inflammatory and environmental factors, including endocrine-disrupting chemicals, that drive preterm birth and shape fetal development.</p>
+      </div>
+    </div>
+
+    <div class="feature tall">
+      <div>
+        <div class="kicker">Featured mechanism</div>
+        <h3>The IL-17 axis in chorioamnionitis-induced lung injury</h3>
+        <p>Our NIH-funded work studies how intrauterine inflammation activates IL-17-producing cells. These cells drive neutrophil recruitment to the placenta and inflammatory injury in the fetal lung.</p>
+        <ul>
+          <li>Th17 cells and IL-17 signaling after LPS or DAMP exposure</li>
+          <li>CSF3/CXCL2-driven neutrophil recruitment</li>
+          <li>Downstream IL-6, TNF-α and IL-22 in lung damage</li>
+        </ul>
+      </div>
+      <figure>
+        <img src="assets/fig-il17-axis.webp" alt="Diagram: chorioamnionitis (LPS or DAMPs) activates fetal Th17 cells; IL-17 drives CSF3 and CXCL2 in the placenta, recruiting neutrophils, and acts on the fetal lung causing IL-6, TNF-alpha, IL-22, inflammation and lung damage" width="1229" height="1400" loading="lazy">
+        <figcaption>Proposed model: IL-17 links placental inflammation to fetal lung injury.</figcaption>
+      </figure>
+    </div>
+
+    <div class="feature rev">
+      <figure>
+        <img src="assets/fig-preterm-birth-causes.webp" alt="Diagram of the causes of preterm birth: inflammation and infection, genetic and epigenetic, environmental, maternal, fetal, maternal/fetal stress and idiopathic factors" width="1400" height="1045" loading="lazy">
+        <figcaption>Preterm birth: one syndrome, many causes.</figcaption>
+      </figure>
+      <div>
+        <div class="kicker">Big picture</div>
+        <h3>Preterm birth: one syndrome, many causes</h3>
+        <p>Inflammation, genetics, environment and maternal and fetal factors all contribute to preterm birth, and they often interact. Our earlier work identified IRAK1 as a key mediator of inflammation-induced preterm birth. We now study how these exposures shape outcomes after birth.</p>
+      </div>
+    </div>
+
+    <div class="approach">
+      <span class="tag">Multicenter human cohorts</span>
+      <span class="tag">Mouse models of intrauterine inflammation</span>
+      <span class="tag">Innate and adaptive immunology</span>
+      <span class="tag">Multi-omics</span>
+      <span class="tag">Secondary analyses of RCTs</span>
+    </div>
+  </div>
+</section>
+
+<section id="people">
+  <div class="wrap">
+    <div class="kicker">People</div>
+    <h2>The team</h2>
+    <div class="pi">
+      <img src="assets/headshot.png" alt="Viral G. Jain, MD" width="220" height="220">
+      <div>
+        <h3>Viral G. Jain, MD</h3>
+        <div class="role">Principal Investigator · Associate Professor of Pediatrics, Division of Neonatology</div>
+        <p>Dr. Jain is a neonatologist and physician-scientist at UAB and Children's of Alabama. His research asks how intrauterine inflammation affects outcomes in preterm infants, from the immune mechanisms of inflammation-induced preterm birth to its effects on the neonatal lung and brain. He trained in neonatology and research at Cincinnati Children's Hospital Medical Center with Dr. Louis Muglia. His work is funded by the NIH/National Heart, Lung, and Blood Institute (NHLBI) and the American Heart Association. He is an Associate Scientist in the UAB Lung Health Center and the Center for Clinical and Translational Science, and a member of the Graduate Biomedical Sciences faculty.</p>
+        <p>Outside the lab, he founded TinyVoices and its NICU Bookworms reading program, serves as National Head of the Reach Out and Read NICU Initiative, and co-wrote the children's book <em>Baby Bookworm</em> (2024). He founded and chairs the AAP Section on Neonatal-Perinatal Medicine / <em>Journal of Perinatology</em> Journal Club and serves on the <em>Journal of Perinatology</em> editorial board.</p>
+        <div class="links">
+          <a href="https://scholar.google.com/citations?user=SbFn8mkAAAAJ&amp;hl=en">Google Scholar</a>
+          <a href="https://orcid.org/0000-0002-1897-6461">ORCID</a>
+          <a href="https://www.uab.edu/medicine/peds/faculty/jain">UAB profile</a>
+          <a href="https://tinyvoices.org">TinyVoices</a>
+        </div>
+        <div class="cv">
+          <div><b>MBBS</b>Maharashtra University of Health Sciences, India</div>
+          <div><b>Residency</b>Pediatrics, Case Western Reserve University (MetroHealth)</div>
+          <div><b>Fellowships</b>Neonatology and Research, Cincinnati Children's Hospital Medical Center</div>
+          <div><b>Honors</b>SPR David G. Nathan Basic Research Award · SPR/Japan Pediatric Society Award · AAP Marshall Klaus Research Award</div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="sub">Lab members</h3>
+    <div class="team">
+      <div class="member"><img class="ph" src="assets/sanjay-kumar.png" alt="Sanjay Kumar, PhD" width="96" height="96"><strong>Sanjay Kumar, PhD</strong>Lab Research Associate</div>
+      <div class="member"><div class="ph">IM</div><strong>Issac Martin, MS</strong>PhD Student</div>
+      <div class="member"><div class="ph">IA</div><strong>Iman Abdelgawad, MS, PharmD</strong>PhD Student</div>
+      <div class="member"><div class="ph">SN</div><strong>Shanmuga Priyavarshini Nallathambi</strong>Master's Student</div>
+    </div>
+    <div class="alumni"><b>Alumni:</b> Abigail Brooks, MS (now PhD student, UAB) · Rahul Chaudhary (Master's student)</div>
+
+  </div>
+</section>
+
+<section id="join">
+  <div class="wrap">
+    <div class="kicker">Join us</div>
+    <h2>Open positions</h2>
+    <p class="lede">We are looking for curious, motivated people who want to work on how early-life inflammation shapes lifelong health.</p>
+    <div class="positions">
+      <div class="pos">
+        <span class="status">Open</span>
+        <h3>Postdoctoral Fellow</h3>
+        <p>Lead mechanistic projects on intrauterine inflammation, neonatal immunity and lung or brain injury.</p>
+        <ul>
+          <li>PhD and/or MD in immunology, developmental biology, physiology or a related field</li>
+          <li>Experience with mouse models, flow cytometry or omics analysis is a plus</li>
+          <li>Strong mentorship toward independent funding (F32/K awards)</li>
+        </ul>
+        <a class="btn primary" href="mailto:jain@uab.edu?subject=Postdoctoral%20position%20-%20Jain%20Lab">Get in touch</a>
+      </div>
+      <div class="pos">
+        <span class="status">Open</span>
+        <h3>PhD Student</h3>
+        <p>Rotation and thesis projects are available for UAB Graduate Biomedical Sciences students.</p>
+        <ul>
+          <li>Projects span immunology, lung biology and translational cohort research</li>
+          <li>Training in murine models, molecular methods and data analysis</li>
+          <li>A collaborative, clinically connected research environment</li>
+        </ul>
+        <a class="btn primary" href="mailto:jain@uab.edu?subject=PhD%20rotation%20-%20Jain%20Lab">Get in touch</a>
+      </div>
+    </div>
+    <p class="pubnote">To apply, email Dr. Jain with a CV, a short statement of your research interests, and the names of two or three references. Medical students, residents and neonatal-perinatal fellows interested in research are also welcome to reach out.</p>
+  </div>
+</section>
+
+<section id="publications">
+  <div class="wrap">
+    <div class="kicker">Publications</div>
+    <h2>Selected publications</h2>
+    <p class="lede">For a complete, current list, see <a href="https://scholar.google.com/citations?user=SbFn8mkAAAAJ&amp;hl=en">Google Scholar</a>.</p>
+    <ol class="pubs"><li><span class="pt">Funisitis increases the risk of death or cerebral palsy in extremely preterm infants.</span><span class="pa"><strong>Jain VG</strong>, Parikh NA, Rysavy MA, Shukla VV, Saha S, Hintz S, Jobe A, Carlo WA, Ambalavanan N, Eunice Kennedy Shriver NICHD Neonatal Research Network</span><span class="pj"><em>Am J Obstet Gynecol</em> 2025;233(3):197.e1-197.e13 &nbsp;<a href="https://pubmed.ncbi.nlm.nih.gov/40023378/">PubMed</a> · <a href="https://doi.org/10.1016/j.ajog.2025.02.038">DOI</a></span></li><li><span class="pt">Histological Chorioamnionitis Increases the Risk of Bronchopulmonary Dysplasia.</span><span class="pa"><strong>Jain VG</strong>, Parikh NA, Rysavy MA, Shukla VV, Trotta M, Jobe A, Carlo WA, Ambalavanan N</span><span class="pj"><em>Am J Respir Crit Care Med</em> 2024;209(10):1272-1275 &nbsp;<a href="https://pubmed.ncbi.nlm.nih.gov/38416515/">PubMed</a> · <a href="https://doi.org/10.1164/rccm.202311-2084LE">DOI</a></span></li><li><span class="pt">Acute histologic chorioamnionitis independently and directly increases the risk for brain abnormalities seen on magnetic resonance imaging in very preterm infants.</span><span class="pa"><strong>Jain VG</strong>, Kline JE, He L, Kline-Fath BM, Altaye M, Muglia LJ, DeFranco EA, Ambalavanan N, Parikh NA, Cincinnati Infant Neurodevelopment Early Prediction Study</span><span class="pj"><em>Am J Obstet Gynecol</em> 2022;227(4):623.e1-623.e13 &nbsp;<a href="https://pubmed.ncbi.nlm.nih.gov/35644247/">PubMed</a> · <a href="https://doi.org/10.1016/j.ajog.2022.05.042">DOI</a></span></li><li><span class="pt">Chorioamnionitis and neonatal outcomes.</span><span class="pa"><strong>Jain VG</strong>, Willis KA, Jobe A, Ambalavanan N</span><span class="pj"><em>Pediatr Res</em> 2022;91(2):289-296 &nbsp;<a href="https://pubmed.ncbi.nlm.nih.gov/34211129/">PubMed</a> · <a href="https://doi.org/10.1038/s41390-021-01633-0">DOI</a></span></li><li><span class="pt">Encouraging Parental Reading for High-Risk Neonatal Intensive Care Unit Infants.</span><span class="pa"><strong>Jain VG</strong>, Kessler C, Lacina L, Szumlas GA, Crosh C, Hutton JS, Needlman R, Dewitt TG</span><span class="pj"><em>J Pediatr</em> 2021;232:95-102 &nbsp;<a href="https://pubmed.ncbi.nlm.nih.gov/33453203/">PubMed</a> · <a href="https://doi.org/10.1016/j.jpeds.2021.01.003">DOI</a></span></li><li><span class="pt">IRAK1 Is a Critical Mediator of Inflammation-Induced Preterm Birth.</span><span class="pa"><strong>Jain VG</strong>, Kong F, Kallapur SG, Presicce P, Senthamaraikannnan P, Cappelletti M, Chougnet CA, Bhattacharyya S, Pasare C, Muglia LJ</span><span class="pj"><em>J Immunol</em> 2020;204(10):2651-2660 &nbsp;<a href="https://pubmed.ncbi.nlm.nih.gov/32238461/">PubMed</a> · <a href="https://doi.org/10.4049/jimmunol.1901368">DOI</a></span></li></ol>
+    <details>
+      <summary>All published papers (35)</summary>
+      <h4 class="yr">2025</h4><ol class="pubs"><li class="cvp">Gunawan, E., <strong>Jain, V. G.</strong>, Hardy, S., Irvin, M. R., &amp; Salas, A. A. (2025). Histologic chorioamnionitis and fat mass accretion in infants born preterm. Pediatric Research, 1-8. <a href="https://pubmed.ncbi.nlm.nih.gov/40973743/">PubMed</a> · <a href="https://doi.org/10.1038/s41390-025-04413-2">DOI</a></li><li class="cvp">Peterson, L. S., Roy, S., <strong>Jain, V. G.</strong>, Merhar, S. L., Harpster, K., Parikh, N. A., ... &amp; Cincinnati Infant Neurodevelopment Early Prediction Study (CINEPS) Investigators. (2025). Histologic Chorioamnionitis and Neurodevelopment in Preterm Infants. JAMA Network Open, 8(9), e2531158-e2531158. <a href="https://pubmed.ncbi.nlm.nih.gov/40924418/">PubMed</a> · <a href="https://doi.org/10.1001/jamanetworkopen.2025.31158">DOI</a></li><li class="cvp"><strong>Jain, V. G.</strong>, Parikh, N. A., Rysavy, M. A., Shukla, V. V., Saha, S., Hintz, S., ... &amp; Eunice Kennedy Shriver NICHD Neonatal Research Network. (2025). Funisitis increases the risk of death or cerebral palsy in extremely preterm infants. American journal of obstetrics and gynecology, Sep;233(3):197.e1-197.e13. <a href="https://pubmed.ncbi.nlm.nih.gov/40023378/">PubMed</a> · <a href="https://doi.org/10.1016/j.ajog.2025.02.038">DOI</a></li><li class="cvp">Martin, I., Silverberg, M., Abdelgawad, A., Tanaka, K., Halloran, B. A., Nicola, T., ...<strong>Jain V</strong>.G….Talati, A.J., &amp; Willis, K. A. (2025). The fungal microbiota modulate neonatal oxygen-induced lung injury. Microbiome, 13(1), 24. <a href="https://pubmed.ncbi.nlm.nih.gov/39871397/">PubMed</a> · <a href="https://doi.org/10.1186/s40168-025-02032-x">DOI</a></li></ol><h4 class="yr">2024</h4><ol class="pubs"><li class="cvp">Honan, B. M., McDonald, S. A., Travers, C. P., Shukla, V. V., Ambalavanan, N., Cotten, C. M., <strong>Jain V. G.</strong>, ... &amp; Carlo, W. A. (2024). Cerebral injury and retinopathy as risk factors for blindness in extremely preterm infants. Archives of Disease in Childhood-Fetal and Neonatal Edition. 2024 Sep 27:fetalneonatal-2024-327707. <a href="https://pubmed.ncbi.nlm.nih.gov/39332892/">PubMed</a> · <a href="https://doi.org/10.1136/archdischild-2024-327707">DOI</a></li><li class="cvp">Saha, I., Chawla, A. S., Oliveira, A. P. B., Elfers, E. E., Warrick, K., Meibers, H. E., <strong>Jain, V. G.</strong>.. &amp; Pasare, C. (2024). Alloreactive memory CD4 T cells promote transplant rejection by engaging DCs to induce innate inflammation and CD8 T cell priming. Proceedings of the National Academy of Sciences, 121(34), e2401658121. <a href="https://pubmed.ncbi.nlm.nih.gov/39136987/">PubMed</a> · <a href="https://doi.org/10.1073/pnas.2401658121">DOI</a></li><li class="cvp"><strong>Jain, V. G.</strong>, Parikh, N. A., Rysavy, M. A., Shukla, V. V., Trotta, M., Jobe, A., ... &amp; Ambalavanan, N. (2024). Histological Chorioamnionitis Increases the Risk of Bronchopulmonary Dysplasia. American Journal of Respiratory and Critical Care Medicine. May 15;209(10):1272-1275. <a href="https://pubmed.ncbi.nlm.nih.gov/38416515/">PubMed</a> · <a href="https://doi.org/10.1164/rccm.202311-2084LE">DOI</a></li><li class="cvp"><strong>Jain, V. G.</strong>, &amp; Ambalavanan, N. (2024). Is there a role for early postnatal steroids in very preterm infants exposed to chorioamnionitis?. Pediatric Research, 95(4), 867-868. <a href="https://pubmed.ncbi.nlm.nih.gov/38245632/">PubMed</a> · <a href="https://doi.org/10.1038/s41390-024-03031-8">DOI</a></li></ol><h4 class="yr">2023</h4><ol class="pubs"><li class="cvp">Meibers, H. E., Warrick, K. A., VonHandorf, A., Vallez, C. N., Kawarizadeh, K., Saha, I., Donmez O., <strong>Jain, V.G.</strong>,… &amp; Pasare, C. (2023). Effector memory T cells induce innate inflammation by triggering DNA damage and a non-canonical STING pathway in dendritic cells. Cell reports, 42(10). <a href="https://pubmed.ncbi.nlm.nih.gov/37794597/">PubMed</a> · <a href="https://doi.org/10.1016/j.celrep.2023.113180">DOI</a></li><li class="cvp"><strong>Jain, V. G.</strong>, &amp; Ambalavanan, N. (2023). NF-κB Signaling in Congenital Diaphragmatic Hernia: A Potential Therapeutic Strategy?. American Journal of Respiratory Cell and Molecular Biology, 69(5), 493-494. <a href="https://pubmed.ncbi.nlm.nih.gov/37566564/">PubMed</a> · <a href="https://doi.org/10.1165/rcmb.2023-0258ED">DOI</a></li><li class="cvp">Overcast, G. R., Meibers, H. E., Eshleman, E. M., Saha, I., Waggoner, L., Patel, K. N., <strong>Jain V.G.</strong>, ... &amp; Pasare, C. (2023). IEC-intrinsic IL-1R signaling holds dual roles in regulating intestinal homeostasis and inflammation. Journal of Experimental Medicine, 220(6), e20212523. <a href="https://pubmed.ncbi.nlm.nih.gov/36976181/">PubMed</a> · <a href="https://doi.org/10.1084/jem.20212523">DOI</a></li></ol><h4 class="yr">2022</h4><ol class="pubs"><li class="cvp"><strong>Jain, V. G.</strong>, Monangi, N., Zhang, G., &amp; Muglia, L. J. (2022). Genetics, epigenetics, and transcriptomics of preterm birth. American Journal of Reproductive Immunology, 88(4), e13600. <a href="https://pubmed.ncbi.nlm.nih.gov/35818963/">PubMed</a> · <a href="https://doi.org/10.1111/aji.13600">DOI</a></li><li class="cvp"><strong>Jain, V. G.</strong>, Kline, J. E., He, L., Kline-Fath, B. M., Altaye, M., Muglia, L. J., ... &amp; Cincinnati Infant Neurodevelopment Early Prediction Study Investigators. (2022). Acute histologic chorioamnionitis independently and directly increases the risk for brain abnormalities seen on magnetic resonance imaging in very preterm infants. American journal of obstetrics and gynecology, 227(4), 623-e1. <a href="https://pubmed.ncbi.nlm.nih.gov/35644247/">PubMed</a> · <a href="https://doi.org/10.1016/j.ajog.2022.05.042">DOI</a></li><li class="cvp">McDaniel MM, Chawla AS, Jain A, Meibers HE, Saha I, Gao Y, <strong>Jain V</strong>, Roskin K, Way SS, Pasare C. (2022). Effector memory CD4+ T cells induce damaging innate inflammation and autoimmune pathology by engaging CD40 and TNFR on myeloid cells. Science Immunology. 2022 Jan 21;7(67):eabk0182. </li><li class="cvp"><strong>Jain, V. G.</strong>, Willis, K. A., Jobe, A., &amp; Ambalavanan, N. (2022). Chorioamnionitis and neonatal outcomes. Pediatric research, 91(2), 289-296. <a href="https://pubmed.ncbi.nlm.nih.gov/34211129/">PubMed</a> · <a href="https://doi.org/10.1038/s41390-021-01633-0">DOI</a></li></ol><h4 class="yr">2021</h4><ol class="pubs"><li class="cvp"><strong>Jain, V. G.</strong>, Kessler, C., Lacina, L., Szumlas, G. A., Crosh, C., Hutton, J. S., ... &amp; Dewitt, T. G. (2021). Encouraging Parental Reading for High-Risk Neonatal Intensive Care Unit Infants. The Journal of Pediatrics, 232, 95-102. <a href="https://pubmed.ncbi.nlm.nih.gov/33453203/">PubMed</a> · <a href="https://doi.org/10.1016/j.jpeds.2021.01.003">DOI</a></li></ol><h4 class="yr">2020</h4><ol class="pubs"><li class="cvp">Irizarry-Caro, R. A., McDaniel, M. M., Overcast, G. R., <strong>Jain, V. G.</strong>, Troutman, T. D., &amp; Pasare, C. (2020). TLR signaling adapter BCAP regulates inflammatory to reparatory macrophage transition by promoting histone lactylation. Proceedings of the National Academy of Sciences, 117(48), 30628-30638. <a href="https://pubmed.ncbi.nlm.nih.gov/33199625/">PubMed</a> · <a href="https://doi.org/10.1073/pnas.2009778117">DOI</a></li><li class="cvp"><strong>Jain, V. G.</strong>, Kong, F., Kallapur, S. G., Presicce, P., Senthamaraikannnan, P., Cappelletti, M., ... &amp; Muglia, L. J. (2020). IRAK1 Is a Critical Mediator of Inflammation-Induced Preterm Birth. The Journal of Immunology, 204(10), 2651-2660. <a href="https://pubmed.ncbi.nlm.nih.gov/32238461/">PubMed</a> · <a href="https://doi.org/10.4049/jimmunol.1901368">DOI</a></li><li class="cvp">Karsli, T., <strong>Jain, V. G.</strong>, Mhanna, M., Wu, Q., Pepkowitz, S. H., Chandler, D. W., &amp; Shekhawat, P. S. (2020). Assessment of adrenal function at birth using adrenal glucocorticoid precursor to product ratios to predict short-term neonatal outcomes. Pediatric Research, 87(4), 767-772. <a href="https://pubmed.ncbi.nlm.nih.gov/31645056/">PubMed</a> · <a href="https://doi.org/10.1038/s41390-019-0629-8">DOI</a></li></ol><h4 class="yr">2019</h4><ol class="pubs"><li class="cvp"><strong>Jain, V. G.</strong>, Saroha, V., Patel, R. M., &amp; Jobe, A. (2019). Is early caffeine therapy safe and effective for ventilated preterm infants?. Journal of Perinatology, 39(5), 754-757. <a href="https://pubmed.ncbi.nlm.nih.gov/30770880/">PubMed</a> · <a href="https://doi.org/10.1038/s41372-019-0336-7">DOI</a></li></ol><h4 class="yr">2018</h4><ol class="pubs"><li class="cvp"><strong>Jain, V. G.</strong>, Goyal, V., Chowdhary, V., Swarup, N., Singh, R. J., Singal, A., &amp; Shekhawat, P. (2018). Anogenital distance is determined during early gestation in humans. Human Reproduction, 33(9), 1619-1627. <a href="https://pubmed.ncbi.nlm.nih.gov/30124868/">PubMed</a> · <a href="https://doi.org/10.1093/humrep/dey265">DOI</a></li></ol><h4 class="yr">2017</h4><ol class="pubs"><li class="cvp">Kong, F., Liu, Z., <strong>Jain, V.G.</strong>, Shima, K., Suzuki, T., Muglia, L.J., Starczynowski, D.T., Pasare, C. and Bhattacharyya, S. (2017). Inhibition of IRAK1 Ubiquitination Determines Glucocorticoid Sensitivity for TLR9-Induced Inflammation in Macrophages. The Journal of Immunology, 199(10), 3654-3667. <a href="https://pubmed.ncbi.nlm.nih.gov/29038250/">PubMed</a> · <a href="https://doi.org/10.4049/jimmunol.1700443">DOI</a></li><li class="cvp"><strong>Jain, V. G.</strong>, Greco, P. J., &amp; Kaelber, D. C. (2017). Code Status Reconciliation to Improve Identification and Documentation of Code Status in Electronic Health Records. Applied Clinical Informatics, 8(1), 226-234. <a href="https://pubmed.ncbi.nlm.nih.gov/28271120/">PubMed</a> · <a href="https://doi.org/10.4338/ACI-2016-08-RA-0133">DOI</a></li></ol><h4 class="yr">2016</h4><ol class="pubs"><li class="cvp">Singal AK*, <strong>Jain VG*</strong>, Ghazali Z, Shekhawat PS (2016). Shorter Anogenital distance correlates with severity of hypospadias in pre-pubertal boys. Human Reproduction. 31(7):1406-10. doi: 10.1093/humrep/dew115 (* - equal contribution). <a href="https://pubmed.ncbi.nlm.nih.gov/27165620/">PubMed</a> · <a href="https://doi.org/10.1093/humrep/dew115">DOI</a></li><li class="cvp">Singal, A. K., &amp; <strong>Jain, V. G.</strong> (2016). Maternal and infant characteristics influencing the anogenital distance and penile length in newborns. Andrologia. Aug;48(6):708-13. doi: 10.1111/and.12507. <a href="https://pubmed.ncbi.nlm.nih.gov/26666590/">PubMed</a> · <a href="https://doi.org/10.1111/and.12507">DOI</a></li></ol><h4 class="yr">2015</h4><ol class="pubs"><li class="cvp">Singal, A. K., Dubey, M., &amp; <strong>Jain, V.</strong> (2015). Transverse preputial onlay island flap urethroplasty for single-stage correction of proximal hypospadias. World Journal of Urology, 1-6. </li><li class="cvp"><strong>Jain V</strong>, Gulati R. (2015). Mirizzi syndrome – An uncommon Cause of obstructive jaundice in a child. Indian Pediatr. 52(6):59. <a href="https://pubmed.ncbi.nlm.nih.gov/26121744/">PubMed</a></li></ol><h4 class="yr">2014</h4><ol class="pubs"><li class="cvp">Kalita, D., Shome, D., <strong>Jain, V. G.</strong>, Chadha, K., &amp; Bellare, J. R. (2014). In vivo intraocular distribution and safety of periocular nanoparticle carboplatin for treatment of advanced retinoblastoma in humans. American journal of ophthalmology, 157(5), 1109-1115. <a href="https://pubmed.ncbi.nlm.nih.gov/24503408/">PubMed</a> · <a href="https://doi.org/10.1016/j.ajo.2014.01.027">DOI</a></li><li class="cvp">Shome, D., Kalita, D., <strong>Jain, V.</strong>, Sarin, R., Maru, G. B., &amp; Bellare, J. R. (2014). Carboplatin loaded polymethylmethacrylate nano-particles in an adjunctive role in retinoblastoma: An animal trial. Indian Journal of Ophthalmology, 62(5), 585-89. </li><li class="cvp"><strong>Jain, V.</strong>, &amp; Singal, A. K. (2014). Inguinal Swelling in a Child–Is it Always Hernia?. The Indian Journal of Pediatrics, 81(9), 978-979. </li></ol><h4 class="yr">2013</h4><ol class="pubs"><li class="cvp"><strong>Jain, V. G.</strong>, &amp; Singal, A. K. (2013). Shorter anogenital distance correlates with undescended testis: a detailed genital anthropometric analysis in human newborns. Human reproduction, 28(9), 2343-2349. <a href="https://pubmed.ncbi.nlm.nih.gov/23838161/">PubMed</a> · <a href="https://doi.org/10.1093/humrep/det286">DOI</a></li><li class="cvp"><strong>Jain, V.</strong>, Singal, A. K., Ramu, C., &amp; Raghunaathan, K. D. (2013). Superior mesenteric artery syndrome: a rare complication in a child with Marfan syndrome. Archives of Disease in Childhood, 98(10), 754-755. </li><li class="cvp">Singal AK, <strong>Jain V</strong>, Dubey M, Deshpande P. (2013). Undescended testis and torsion: is the risk understated? Archives of Disease in Childhood. 2013 Jan;98(1):77-9. doi: 10.1136/archdischild-2012-302373. </li></ol><h4 class="yr">2012</h4><ol class="pubs"><li class="cvp">Reddy, S., <strong>Jain, V.</strong>, Dubey, M., Deshpande, P., &amp; Singal, A. K. (2012). Local steroid therapy as the first‐line treatment for boys with symptomatic phimosis–a long‐term prospective study. Acta Paediatrica, 101(3), e130-e133. </li></ol><h4 class="yr">2011</h4><ol class="pubs"><li class="cvp">Singal AK, Ravikumar VR, Kadam V, <strong>Jain V</strong> (2011). Undescended testis in Spigelian hernia--a report of 2 cases and review of the literature. Eur J Pediatr Surg. May;21(3):194- 6. </li></ol>
+    </details>
+  </div>
+</section>
+
+<section id="news">
+  <div class="wrap">
+    <div class="kicker">News</div>
+    <h2>Lab news</h2>
+    <ul class="news">
+      <li><time>2025</time><p>Our NICHD Neonatal Research Network study finds that funisitis increases the risk of death or cerebral palsy in extremely preterm infants (<a href="https://pubmed.ncbi.nlm.nih.gov/40023378/"><em>Am J Obstet Gynecol</em></a>).</p></li>
+      <li><time>2024</time><p>Histologic chorioamnionitis is linked to a higher risk of bronchopulmonary dysplasia (<a href="https://pubmed.ncbi.nlm.nih.gov/38416515/"><em>Am J Respir Crit Care Med</em></a>).</p></li>
+    </ul>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap two">
+    <div>
+      <div class="kicker">Funding</div>
+      <h2>Support</h2>
+      <ul class="fund">
+        <li><b>NIH / National Heart, Lung, and Blood Institute (NHLBI)</b><span>IL-17 mediates chorioamnionitis-induced lung damage · 2024–2029</span></li>
+        <li><b>American Heart Association Career Development Award</b><span>Early life mediators of neonatal pulmonary hypertension · 2024–2027</span></li>
+        <li><b>Past support</b><span>NIH KL2 (UAB CCTS) · Kaul Pediatric Research Institute, Children's of Alabama · UAB Lung Health Center · AAP Marshall Klaus Research Grant</span></li>
+      </ul>
+    </div>
+    <div>
+      <div class="kicker">Contact</div>
+      <h2>Get in touch</h2>
+      <address>
+        Viral G. Jain, MD<br>
+        Division of Neonatology, Department of Pediatrics<br>
+        University of Alabama at Birmingham<br>
+        1700 6th Avenue South, Room 9390D<br>
+        Birmingham, AL 35233<br>
+        <a href="mailto:jain@uab.edu">jain@uab.edu</a>
+      </address>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Jain Lab · University of Alabama at Birmingham</span>
+    <span>The views on this site are the lab's own and do not represent UAB or NIH.</span>
+  </div>
+</footer>
+
+</body>
+</html>
